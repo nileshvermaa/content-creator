@@ -42,7 +42,7 @@ export default function InstagramEmbed({ url, label }: { url: string; label: str
   }, [url]);
 
   return (
-    <div className="relative min-h-[32rem] w-full overflow-hidden rounded-sm bg-blush/45">
+    <div className="relative min-h-[32rem] w-full overflow-hidden rounded-sm bg-surface-sunken">
       <a
         href={url}
         target="_blank"
@@ -50,13 +50,13 @@ export default function InstagramEmbed({ url, label }: { url: string; label: str
         aria-label={`Open ${label} on Instagram`}
         className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-8 text-center text-ink"
       >
-        <span className="flex size-14 items-center justify-center rounded-full bg-ink text-paper">
+        <span className="flex size-14 items-center justify-center rounded-full bg-accent text-ink-inverse">
           <SocialIcon name="Instagram" className="size-6" />
         </span>
-        <span className="font-(family-name:--font-display) max-w-xs text-xl font-bold">
+        <span className="max-w-xs font-serif text-[20px] font-semibold">
           {label}
         </span>
-        <span className="text-sm font-semibold text-rose-deep">Watch on Instagram &rarr;</span>
+        <span className="text-[14px] font-bold text-ink-denim underline underline-offset-4">Watch on Instagram</span>
       </a>
       <blockquote
         className="instagram-media relative z-10 min-h-[32rem]"

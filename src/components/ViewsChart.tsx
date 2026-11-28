@@ -81,25 +81,26 @@ export default function ViewsChart() {
   const bestMonth = Math.max(...viewsTrend.map((item) => item.views));
 
   return (
-    <div className="relative mt-8 rounded-md border-[3px] border-ink bg-paper p-6 text-ink md:p-10">
+    <div className="relative mt-16 rounded-[12px] border border-line bg-surface-raised p-6 text-ink md:p-10">
       <div className="flex flex-wrap items-end justify-between gap-5">
         <div>
-          <h4 className="font-(family-name:--font-display) text-xl font-bold tracking-tight md:text-2xl">
-            Real growth has <span className="text-rose">plot twists.</span>
+          <p className="db-eyebrow">Audience growth</p>
+          <h4 className="mt-2 font-serif text-[24px] font-semibold leading-[1.2] md:text-[32px]">
+            Real growth has <em className="font-normal text-ink-brand">plot twists.</em>
           </h4>
-          <p className="mt-2 text-sm text-muted">Monthly view trend &middot; Jan&mdash;Aug 2026</p>
+          <p className="mt-2 text-[14px] text-ink-muted">Monthly views across reels &amp; shorts &middot; Jan&ndash;Aug 2026</p>
         </div>
         <div className="text-right">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">
+          <p className="db-eyebrow">
             Best month
           </p>
-          <p className="font-(family-name:--font-display) mt-1 text-3xl font-extrabold leading-none text-rose">
+          <p className="mt-1 font-display text-[48px] leading-none text-ink-brand">
             {format(bestMonth)}
           </p>
         </div>
       </div>
 
-      <div className="relative mt-7 overflow-hidden rounded-sm bg-paper-soft/55 px-2 pb-1 pt-3 md:px-4">
+      <div className="relative mt-7 overflow-hidden bg-surface px-2 pb-1 pt-3 md:px-4">
         <svg
           viewBox={"0 0 " + W + " " + H}
           className="w-full touch-pan-y"
@@ -109,8 +110,8 @@ export default function ViewsChart() {
         >
           <defs>
             <linearGradient id="views-area-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#7b1322" stopOpacity="0.28" />
-              <stop offset="100%" stopColor="#7b1322" stopOpacity="0" />
+              <stop offset="0%" stopColor="#6F0222" stopOpacity="0.28" />
+              <stop offset="100%" stopColor="#6F0222" stopOpacity="0" />
             </linearGradient>
           </defs>
 
@@ -123,12 +124,12 @@ export default function ViewsChart() {
                   y1={y}
                   x2={W - PAD_RIGHT}
                   y2={y}
-                  stroke="#16120f"
+                  stroke="#1C0905"
                   strokeOpacity={tick === 0 ? 0.18 : 0.08}
                   strokeWidth="1"
                   strokeDasharray={tick === 0 ? undefined : "3 7"}
                 />
-                <text x={PAD_LEFT - 12} y={y + 4} textAnchor="end" fontSize="11" fill="#79706a">
+                <text x={PAD_LEFT - 12} y={y + 4} textAnchor="end" fontSize="11" fill="#6B5A55">
                   {format(tick)}
                 </text>
               </g>
@@ -148,7 +149,7 @@ export default function ViewsChart() {
           <motion.path
             d={line}
             fill="none"
-            stroke="#7b1322"
+            stroke="#6F0222"
             strokeWidth="4"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -164,7 +165,7 @@ export default function ViewsChart() {
             x2={activePoint.x}
             y1={PAD_TOP}
             y2={CHART_BOTTOM}
-            stroke="#16120f"
+            stroke="#1C0905"
             strokeOpacity="0.22"
             strokeWidth="1.5"
             strokeDasharray="3 5"
@@ -181,9 +182,9 @@ export default function ViewsChart() {
                 <motion.circle
                   cx={point.x}
                   cy={point.y}
-                  animate={{ r: isActive ? 7 : 4, fill: isActive ? "#7b1322" : "#fdf9f5" }}
+                  animate={{ r: isActive ? 7 : 4, fill: isActive ? "#6F0222" : "#FAF7ED" }}
                   transition={{ duration: reducedMotion ? 0 : 0.16 }}
-                  stroke="#16120f"
+                  stroke="#1C0905"
                   strokeWidth={isActive ? 3 : 2}
                   aria-hidden
                 />
@@ -193,7 +194,7 @@ export default function ViewsChart() {
                     y={H - 17}
                     textAnchor="middle"
                     fontSize="11"
-                    fill="#79706a"
+                    fill="#6B5A55"
                     aria-hidden
                   >
                     {point.label.replace(" '26", "")}
@@ -208,11 +209,11 @@ export default function ViewsChart() {
             transition={{ duration: reducedMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
             aria-hidden
           >
-            <rect width={tooltipWidth} height="52" rx="10" fill="#16120f" />
-            <text x="12" y="20" fontSize="11" fill="#fdf9f5" opacity="0.65">
+            <rect width={tooltipWidth} height="52" rx="6" fill="#022E4A" />
+            <text x="12" y="20" fontSize="11" fill="#A3C7DD">
               {activePoint.label}
             </text>
-            <text x="12" y="40" fontSize="17" fontWeight="700" fill="#efc3b3">
+            <text x="12" y="40" fontSize="17" fontWeight="700" fill="#FAF7ED">
               {format(activePoint.views)} views
             </text>
           </motion.g>
@@ -231,16 +232,16 @@ export default function ViewsChart() {
               onFocus={() => setActiveIndex(index)}
               onPointerEnter={() => setActiveIndex(index)}
               onPointerDown={() => setActiveIndex(index)}
-              className="pointer-events-auto absolute size-9 -translate-x-1/2 -translate-y-1/2 cursor-crosshair rounded-full outline-none focus-visible:ring-2 focus-visible:ring-rose focus-visible:ring-offset-2 focus-visible:ring-offset-paper-soft"
+              className="pointer-events-auto absolute size-9 -translate-x-1/2 -translate-y-1/2 cursor-crosshair rounded-full outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
               style={{ left: (point.x / W) * 100 + "%", top: (point.y / H) * 100 + "%" }}
             />
           ))}
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[12px] font-medium text-ink-muted">
         <p>Hover, tap, or tab through the points to explore.</p>
-        <p className="font-medium text-ink/70">A dip is a beat, not the ending.</p>
+        <p className="text-ink">A dip is a beat, not the ending.</p>
       </div>
     </div>
   );

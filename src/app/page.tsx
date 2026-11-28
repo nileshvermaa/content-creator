@@ -1,8 +1,9 @@
 import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import Marquee from "@/components/Marquee";
+import Highlights from "@/components/Highlights";
 import About from "@/components/About";
+import Services from "@/components/Services";
 import Resume from "@/components/Resume";
 import Brands from "@/components/Brands";
 import Watch from "@/components/Watch";
@@ -15,8 +16,9 @@ export default function Home() {
       <Navbar />
       <Hero />
       <main>
-        <Marquee />
+        <Highlights />
         <About />
+        <Services />
         <Resume />
         <Brands />
         <Watch />

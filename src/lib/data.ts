@@ -8,23 +8,67 @@ export const site = {
   name: "Pragati Srivastava",
   firstName: "Pragati",
   lastName: "Srivastava",
-  role: "Content Creator · Digital Marketing · Social Media Executive",
-  tagline: "POV: your brand finally has a story worth watching.",
+  role: "Content Creator · UGC · Social Media Manager · Marketing Specialist",
+  tagline: "Scroll-stopping content, built on strategy.",
   location: "Lucknow, India",
   email: "work.pragspov@gmail.com",
   availability:
-    "Open to Digital Marketing & Social Media Executive roles, and brand collaborations",
+    "Open to social media, content and marketing roles, UGC briefs and brand collaborations",
   /** Drop the PDF at public/resume.pdf — the download buttons appear automatically. */
   resume: "/resume.pdf",
 };
 
-/** Hand-written labels around the hero photo (clockwise from top-left). */
+/** Labels around the hero photo (clockwise from top-left). */
 export const heroLabels = {
-  topLeft: "Digital Marketing",
-  topRight: "Content Creator",
-  bottomRight: "Social Media Executive",
-  bottomLeft: "Based in Lucknow",
+  topLeft: "Content Creator",
+  topRight: "UGC Creator",
+  bottomRight: "Marketing Specialist",
+  bottomLeft: "Social Media Manager",
 };
+
+/**
+ * Headline achievements. Shown as a seal in the hero and in the résumé.
+ * shortcut: the medal's awarding body isn't confirmed yet — edit `detail` once it is.
+ */
+export const achievements = [
+  {
+    title: "State-level gold medallist",
+    detail: "Awarded a state-level gold medal for academic excellence",
+    year: "2026",
+  },
+];
+
+/** What she offers — shown as 4:5 feed tiles. */
+export const services = [
+  {
+    title: "Content",
+    italic: "creation",
+    tone: "sky",
+    corner: "Reels · Shorts",
+    body: "Concept, script, shoot and edit — reels, carousels and shorts with a point of view that stops the scroll.",
+  },
+  {
+    title: "UGC",
+    italic: "for brands",
+    tone: "wine",
+    corner: "Ads · Organic",
+    body: "Authentic product stories — unboxings, routines and honest reviews, shot for paid ads and organic feeds.",
+  },
+  {
+    title: "Social media",
+    italic: "management",
+    tone: "midnight",
+    corner: "Plan · Post · Report",
+    body: "Content calendars, community and monthly reporting — feeds run on a plan, measured on reach and engagement.",
+  },
+  {
+    title: "Marketing",
+    italic: "strategy",
+    tone: "onyx",
+    corner: "Research · Funnels",
+    body: "Market research, competitor benchmarking and pre-sales funnels, backed by an MBA in Marketing at IIT Patna.",
+  },
+] as const;
 
 export const socials = [
   {
@@ -56,14 +100,14 @@ export const socials = [
 
 export const about = {
   intro:
-    "I'm a storyteller who treats every frame like a strategy deck. Currently pursuing my MBA in HR & Marketing at IIT Patna, I create POV-first content and manage digital media for brands across fitness, finance and pharma — turning scattered feeds into voices people actually follow.",
+    "I'm a content creator, UGC creator and social media manager who treats every frame like a strategy deck. I've partnered with 60+ brands — L'Oréal, Nykaa, Aqualogica, BBLUNT, HK Vitals and more — while pursuing my MBA in Marketing & HR at IIT Patna.",
   philosophy:
-    "Great content isn't louder. It's truer. I blend market research, consumer psychology and cinematic storytelling so every post earns its place on the feed.",
+    "Great content isn't louder. It's truer. I blend market research, consumer insight and cinematic storytelling so every post earns its place on the feed — and every campaign earns its budget.",
   stats: [
     { value: "60+", label: "Brands collaborated with" },
     { value: "150K+", label: "Views in the best month" },
-    { value: "3", label: "Industries — fitness, finance & pharma" },
-    { value: "4", label: "Professional certifications" },
+    { value: "800+", label: "Qualified leads generated" },
+    { value: "Gold", label: "State-level medallist" },
   ],
 };
 
@@ -321,15 +365,4 @@ export const viewsTrend = [
   { label: "Jun '26", views: 94000 },
   { label: "Jul '26", views: 78000 },
   { label: "Aug '26", views: 152000 },
-];
-
-export const marqueeWords = [
-  "Content Strategy",
-  "POV Storytelling",
-  "Reels & Shorts",
-  "Brand Building",
-  "Social Media",
-  "Market Research",
-  "Campaign Design",
-  "Community",
 ];

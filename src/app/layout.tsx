@@ -1,55 +1,49 @@
 import type { Metadata } from "next";
-import {
-  Playfair_Display,
-  EB_Garamond,
-  Poppins,
-  Caveat,
-  Abril_Fatface,
-  Pinyon_Script,
-} from "next/font/google";
+import { Bodoni_Moda, Fraunces, Manrope, Pinyon_Script } from "next/font/google";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+// Denim Blue type: Bodoni (display), Fraunces (editorial), Manrope (interface), Pinyon (one script word)
+const bodoni = Bodoni_Moda({
+  variable: "--font-bodoni",
   subsets: ["latin"],
   style: ["normal", "italic"],
 });
-const garamond = EB_Garamond({ variable: "--font-lora", subsets: ["latin"] });
-const poppins = Poppins({
-  variable: "--font-poppins",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
-  weight: ["500", "600"],
+  style: ["normal", "italic"],
 });
-const abril = Abril_Fatface({ variable: "--font-abril", subsets: ["latin"], weight: "400" });
+const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
 const pinyon = Pinyon_Script({ variable: "--font-pinyon", subsets: ["latin"], weight: "400" });
-const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Pragati Srivastava — Content Creator & Social Media Executive",
+  title: "Pragati Srivastava — Content Creator, UGC & Social Media Manager",
   description:
-    "Portfolio and résumé of Pragati Srivastava — content creator and digital marketer from Lucknow with 60+ brand collaborations, blending POV-first storytelling with data-driven social media strategy.",
+    "Portfolio and résumé of Pragati Srivastava — content creator, UGC creator, social media manager and marketing specialist from Lucknow. 60+ brand collaborations and a state-level gold medal.",
   keywords: [
     "Pragati Srivastava",
     "Content Creator",
     "Digital Marketing",
-    "Social Media Executive",
+    "UGC Creator",
+    "Social Media Manager",
+    "Marketing Specialist",
     "Social Media Marketing",
     "Lucknow",
     "pragspov",
   ],
   openGraph: {
-    title: "Pragati Srivastava — Content Creator & Social Media Executive",
+    title: "Pragati Srivastava — Content Creator, UGC & Social Media Manager",
     description:
-      "POV: your brand finally has a story worth watching. Cinematic content, data-driven strategy.",
+      "Scroll-stopping content, built on strategy. Content creation, UGC, social media management and marketing.",
     type: "website",
     images: [{ url: "/pragati.jpg", width: 720, height: 960, alt: "Pragati Srivastava" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pragati Srivastava — Content Creator & Social Media Executive",
-    description: "POV: your brand finally has a story worth watching.",
+    title: "Pragati Srivastava — Content Creator, UGC & Social Media Manager",
+    description: "Scroll-stopping content, built on strategy.",
     images: ["/pragati.jpg"],
   },
 };
@@ -60,8 +54,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${garamond.variable} ${poppins.variable} ${caveat.variable} ${abril.variable} ${pinyon.variable} antialiased`}>
-      <body className="grain text-[1.08rem]">{children}</body>
+    <html lang="en" className={`${bodoni.variable} ${fraunces.variable} ${manrope.variable} ${pinyon.variable} antialiased`}>
+      <body>{children}</body>
     </html>
   );
 }

@@ -136,10 +136,11 @@ export default function BrandGallery() {
     <>
       <div className="mt-20 flex items-end justify-between gap-5">
         <div>
-          <h3 className="font-(family-name:--font-display) text-2xl font-bold md:text-3xl">
+          <p className="db-eyebrow">Campaign stills</p>
+          <h3 className="mt-2 font-serif text-[32px] font-semibold leading-[1.12] text-ink">
             The PR shelf
           </h3>
-          <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted">
+          <p className="mt-2 max-w-lg text-[14px] leading-[20px] text-ink-muted">
             Campaign drops, product stories, and a very photogenic mailroom.
           </p>
         </div>
@@ -148,7 +149,7 @@ export default function BrandGallery() {
             type="button"
             onClick={() => scrollRail(-1)}
             aria-label="Previous collaboration images"
-            className="flex size-11 items-center justify-center rounded-full border-2 border-ink bg-paper transition-colors duration-300 hover:bg-ink hover:text-paper"
+            className="flex size-11 items-center justify-center rounded-full border-2 border-line-strong text-ink transition-colors duration-150 hover:border-ink"
           >
             <ArrowIcon direction="left" />
           </button>
@@ -156,7 +157,7 @@ export default function BrandGallery() {
             type="button"
             onClick={() => scrollRail(1)}
             aria-label="Next collaboration images"
-            className="flex size-11 items-center justify-center rounded-full border-2 border-ink bg-paper transition-colors duration-300 hover:bg-ink hover:text-paper"
+            className="flex size-11 items-center justify-center rounded-full border-2 border-line-strong text-ink transition-colors duration-150 hover:border-ink"
           >
             <ArrowIcon direction="right" />
           </button>
@@ -168,7 +169,7 @@ export default function BrandGallery() {
         role="region"
         aria-label="Brand collaboration image gallery"
         tabIndex={0}
-        className="-mx-8 mt-7 flex snap-x snap-mandatory gap-5 overflow-x-auto px-8 pb-7 pt-2 md:-mx-10 md:px-10"
+        className="-mx-6 mt-7 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-6 pt-1 md:-mx-10 md:px-10"
       >
         {brandStills.map((still, index) => (
           <button
@@ -176,32 +177,30 @@ export default function BrandGallery() {
             key={still.brand}
             onClick={() => openStill(index)}
             aria-label={`View ${still.brand} collaboration image`}
-            className={`group w-[72vw] max-w-[17rem] shrink-0 snap-center text-left transition-transform duration-500 hover:rotate-0 hover:-translate-y-1 sm:w-[42vw] lg:w-[23vw] xl:w-[14.5rem] ${
-              index % 2 === 0 ? "md:-rotate-[1.2deg]" : "md:rotate-[1.2deg]"
-            }`}
+            className="group w-[72vw] max-w-[17rem] shrink-0 snap-center text-left sm:w-[42vw] lg:w-[23vw] xl:w-[14.5rem]"
           >
             <figure>
-              <div className="relative aspect-[9/16] overflow-hidden rounded-sm border-[3px] border-ink bg-paper">
+              <div className="relative aspect-[4/5] overflow-hidden bg-surface-sunken">
                 <Image
                   src={still.image}
                   alt={still.alt}
                   fill
                   placeholder="blur"
                   sizes="(min-width: 1280px) 232px, (min-width: 1024px) 23vw, (min-width: 640px) 42vw, 72vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.035]"
+                  className="object-cover"
                 />
-                <span className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full bg-paper text-ink shadow-[3px_3px_0_0_rgba(22,18,15,0.9)] transition-colors duration-300 group-hover:bg-rose group-hover:text-paper">
+                <span className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full bg-surface text-ink transition-colors duration-150 group-hover:bg-brand group-hover:text-on-brand">
                   +
                 </span>
               </div>
               <figcaption className="mt-4 flex items-start justify-between gap-4 px-1">
                 <span>
-                  <span className="font-(family-name:--font-display) block text-lg font-bold">
+                  <span className="block font-serif text-[18px] font-semibold text-ink">
                     {still.brand}
                   </span>
-                  <span className="mt-0.5 block text-xs text-muted">{still.detail}</span>
+                  <span className="mt-0.5 block text-[12px] font-medium text-ink-muted">{still.detail}</span>
                 </span>
-                <span className="pt-1 text-xs font-semibold text-rose-deep">
+                <span className="db-eyebrow pt-1 !text-ink-brand">
                   {String(index + 1).padStart(2, "0")}
                 </span>
               </figcaption>
@@ -209,7 +208,7 @@ export default function BrandGallery() {
           </button>
         ))}
       </div>
-      <p className="text-xs text-muted sm:hidden">Swipe the shelf to see every campaign still.</p>
+      <p className="text-[12px] font-medium text-ink-muted sm:hidden">Swipe to see every campaign still.</p>
 
       <dialog
         ref={dialogRef}
@@ -217,10 +216,10 @@ export default function BrandGallery() {
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
-        className="m-auto max-h-[94vh] max-w-[94vw] bg-transparent p-0 backdrop:bg-ink/85"
+        className="m-auto max-h-[94vh] max-w-[94vw] bg-transparent p-0 backdrop:bg-oat-950/[0.55]"
       >
-        <div className="relative w-[min(88vw,32rem)] overflow-hidden rounded-sm border-[3px] border-ink bg-paper shadow-[10px_12px_0_0_rgba(123,19,34,0.55)]">
-          <div className="relative h-[72vh] min-h-[28rem] bg-paper-soft">
+        <div className="relative w-[min(88vw,32rem)] overflow-hidden rounded-[12px] bg-surface-raised shadow-[var(--shadow-float)]">
+          <div className="relative h-[72vh] min-h-[28rem] bg-surface-sunken">
             <Image
               src={activeStill.image}
               alt={activeStill.alt}
@@ -230,14 +229,14 @@ export default function BrandGallery() {
               className="object-contain"
             />
           </div>
-          <div className="flex items-center justify-between gap-4 border-t-[3px] border-ink px-5 py-4">
+          <div className="flex items-center justify-between gap-4 border-t border-line px-5 py-4">
             <div>
-              <p className="font-(family-name:--font-display) text-xl font-bold">
+              <p className="font-serif text-[22px] font-semibold text-ink">
                 {activeStill.brand}
               </p>
-              <p className="text-sm text-muted">{activeStill.detail}</p>
+              <p className="text-[14px] text-ink-muted">{activeStill.detail}</p>
             </div>
-            <p className="text-xs font-semibold text-rose-deep">
+            <p className="db-eyebrow !text-ink-brand">
               {String(activeIndex + 1).padStart(2, "0")} / {brandStills.length}
             </p>
           </div>
@@ -246,7 +245,7 @@ export default function BrandGallery() {
             type="button"
             onClick={() => dialogRef.current?.close()}
             aria-label="Close collaboration image"
-            className="absolute right-3 top-3 flex size-11 items-center justify-center rounded-full bg-ink text-xl text-paper transition-colors duration-300 hover:bg-rose"
+            className="absolute right-3 top-3 flex size-11 items-center justify-center rounded-full bg-surface-inverse text-xl text-ink-inverse transition-colors duration-150 hover:bg-brand"
           >
             &times;
           </button>
@@ -256,7 +255,7 @@ export default function BrandGallery() {
               setActiveIndex((index) => (index - 1 + brandStills.length) % brandStills.length)
             }
             aria-label="Previous collaboration image"
-            className="absolute left-3 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-ink text-paper transition-colors duration-300 hover:bg-rose"
+            className="absolute left-3 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface-inverse text-ink-inverse transition-colors duration-150 hover:bg-brand"
           >
             <ArrowIcon direction="left" />
           </button>
@@ -264,7 +263,7 @@ export default function BrandGallery() {
             type="button"
             onClick={() => setActiveIndex((index) => (index + 1) % brandStills.length)}
             aria-label="Next collaboration image"
-            className="absolute right-3 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-ink text-paper transition-colors duration-300 hover:bg-rose"
+            className="absolute right-3 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface-inverse text-ink-inverse transition-colors duration-150 hover:bg-brand"
           >
             <ArrowIcon direction="right" />
           </button>

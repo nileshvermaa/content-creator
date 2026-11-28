@@ -1,60 +1,72 @@
 import Reveal from "./Reveal";
-import SectionHead from "./SectionHead";
 import BrandGallery from "./BrandGallery";
+import { Eyebrow, Icon, SectionHead } from "./ds";
 import { brands, brandCount } from "@/lib/data";
-
-/* typeset wordmarks: cycle a few looks so the grid reads like a logo wall */
-const looks = [
-  "font-display font-black italic",
-  "font-poster lowercase",
-  "font-display font-bold uppercase tracking-[0.12em] text-[0.8em]",
-  "font-label font-semibold uppercase tracking-[0.2em] text-[0.7em]",
-];
 
 export default function Brands() {
   return (
-    <section id="brands" className="mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32">
+    <section id="brands" className="mx-auto max-w-6xl px-6 py-16 md:px-10 md:py-24">
       <div className="flex flex-wrap items-end justify-between gap-8">
-        <SectionHead kicker="Brand experience" title="brands" hand="& counting…" />
-        <p className="flex size-36 -rotate-12 flex-col items-center justify-center rounded-full border-[3px] border-double border-rose text-center text-rose md:size-44">
-          <span className="font-poster text-5xl leading-none md:text-6xl">
+        <SectionHead
+          eyebrow="Brand experience"
+          title="Brands I've"
+          script="partnered"
+          lede="Beauty, wellness and lifestyle collaborations — reels, UGC and product stories. Repeat partners are marked."
+        />
+        <div className="text-right">
+          <p className="font-display text-[clamp(64px,9vw,112px)] leading-[0.92] tracking-[-0.02em] text-ink-brand">
             {brandCount}
-          </span>
-          <span className="kicker mt-1">Brands served</span>
-        </p>
+          </p>
+          <Eyebrow>Brands served</Eyebrow>
+        </div>
       </div>
 
       <Reveal>
-        <ul className="mt-14 grid grid-cols-2 border-l border-t border-ink sm:grid-cols-3 lg:grid-cols-5">
-          {brands.map((b, i) => {
-            const Tag = b.href ? "a" : "div";
-            return (
-              <li key={b.name} className="border-b border-r border-ink">
-                <Tag
-                  {...(b.href && { href: b.href, target: "_blank", rel: "noopener noreferrer" })}
-                  className="group relative flex h-full min-h-32 flex-col items-center justify-center gap-2 p-4 text-center transition-colors duration-300 hover:bg-rose hover:text-paper"
-                >
-                  {b.times && (
-                    <span className="kicker absolute right-2 top-2 text-rose group-hover:text-paper">
-                      ★ ×{b.times}
-                      <span className="sr-only"> collaborations</span>
-                    </span>
-                  )}
-                  <span className={`text-2xl leading-tight ${looks[i % looks.length]}`}>
-                    {b.name}
+        <ul className="mt-12 grid grid-cols-2 border-l border-t border-line sm:grid-cols-3 lg:grid-cols-5">
+          {brands.map((b) => {
+            const body = (
+              <>
+                {b.times && (
+                  <span className="db-tag db-tag--wine absolute right-3 top-3 !h-6 !px-2.5 !text-[11px]">
+                    ×{b.times}
+                    <span className="sr-only"> collaborations</span>
                   </span>
-                  <span className="text-xs text-muted group-hover:text-paper/80">{b.note}</span>
-                </Tag>
+                )}
+                <span className="font-serif text-[22px] font-semibold leading-[1.15] text-ink">
+                  {b.name}
+                </span>
+                <span className="text-[12px] font-medium leading-[16px] text-ink-muted">{b.note}</span>
+              </>
+            );
+            const cell =
+              "relative flex h-full min-h-32 flex-col items-center justify-center gap-2 p-5 text-center";
+            return (
+              <li key={b.name} className="border-b border-r border-line bg-surface-raised">
+                {b.href ? (
+                  <a
+                    href={b.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${cell} transition-colors duration-150 hover:bg-accent-soft`}
+                  >
+                    {body}
+                  </a>
+                ) : (
+                  <div className={cell}>{body}</div>
+                )}
               </li>
             );
           })}
-          <li className="flex min-h-32 flex-col items-center justify-center border-b border-r border-ink bg-ink p-4 text-center text-paper">
-            <span className="font-hand text-4xl leading-none">+ many more</span>
-            <span className="mt-1 text-xs text-paper/70">{brandCount} brands in total</span>
+          <li className="flex min-h-32 flex-col items-center justify-center gap-2 border-b border-r border-line bg-surface-inverse p-5 text-center text-ink-inverse">
+            <span className="font-display text-[28px] italic leading-none">and many more</span>
+            <span className="db-eyebrow !text-denim-200">{brandCount} in total</span>
           </li>
         </ul>
-        <p className="mt-3 text-sm text-muted">
-          <span className="text-rose">★</span> Brands that came back for repeat collaborations.
+        <p className="mt-4 flex items-center gap-2 text-[14px] leading-[20px] text-ink-muted">
+          <span className="db-tag db-tag--wine !h-6 !px-2.5 !text-[11px]">×3</span>
+          Number of separate collaborations with the same brand.
+          <Icon name="arrow-up-right" size={16} className="ml-2 text-ink-denim" />
+          Opens the reel or brand page.
         </p>
       </Reveal>
 

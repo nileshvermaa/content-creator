@@ -1,71 +1,74 @@
 "use client";
 
 import { useState } from "react";
+import { Icon } from "./ds";
 import { site } from "@/lib/data";
 
 const links = [
   { label: "About", href: "#about" },
+  { label: "Services", href: "#services" },
   { label: "Résumé", href: "#resume" },
   { label: "Brands", href: "#brands" },
-  { label: "Watch", href: "#watch" },
-  { label: "Contact", href: "#contact" },
+  { label: "Showcase", href: "#watch" },
 ];
+
+const linkClass =
+  "border-b-2 border-transparent py-2 text-[12px] font-bold uppercase tracking-[0.16em] text-ink-muted transition-colors duration-150 hover:border-brand hover:text-ink";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-ink bg-paper/95 backdrop-blur">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-surface/95 backdrop-blur">
       <nav
         aria-label="Main"
-        className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3 md:px-10"
+        className="mx-auto flex max-w-6xl items-center gap-8 px-6 py-3 md:px-10"
       >
-        <a href="#home" className="font-display text-xl font-black italic">
-          {site.firstName}
-          <span className="text-rose">.</span>
+        <a
+          href="#home"
+          className="font-display text-[24px] leading-none tracking-[0.04em] text-ink"
+          aria-label={`${site.name} — home`}
+        >
+          PRAGATI
         </a>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="mr-auto hidden items-center gap-6 md:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <a
-                href={l.href}
-                className="kicker underline decoration-1 underline-offset-[6px] transition-colors hover:text-rose"
-              >
+              <a href={l.href} className={linkClass}>
                 {l.label}
               </a>
             </li>
           ))}
         </ul>
 
-        <a
-          href={`mailto:${site.email}`}
-          className="kicker hidden bg-ink px-4 py-2.5 text-paper transition-colors hover:bg-rose md:block"
-        >
-          Hire me
+        <a href="#contact" className="db-btn db-btn--primary db-btn--sm ml-auto hidden md:inline-flex">
+          Work with me
         </a>
 
         <button
           type="button"
           aria-expanded={open}
           aria-controls="mobile-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((v) => !v)}
-          className="kicker border border-ink px-3 py-2 md:hidden"
+          className="ml-auto flex size-11 items-center justify-center rounded-full border border-line-strong text-ink md:hidden"
         >
-          {open ? "Close" : "Menu"}
+          <Icon name={open ? "close" : "menu"} size={20} />
         </button>
       </nav>
 
       {open && (
-        <ul id="mobile-menu" className="border-t border-ink px-6 py-4 md:hidden">
-          {links.map((l) => (
-            <li key={l.href} className="border-b border-line last:border-0">
+        <ul id="mobile-menu" className="border-t border-line bg-surface px-6 pb-6 pt-2 md:hidden">
+          {[...links, { label: "Contact", href: "#contact" }].map((l) => (
+            <li key={l.href} className="border-b border-line">
               <a
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="block py-3 font-display text-2xl font-bold"
+                className="flex items-center justify-between py-4 font-serif text-[24px] font-semibold leading-tight text-ink"
               >
                 {l.label}
+                <Icon name="chevron-right" size={20} className="text-ink-muted" />
               </a>
             </li>
           ))}
