@@ -2,6 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image, { type StaticImageData } from "next/image";
+import lorealImage from "../../public/pr/loreal.jpg";
+import pgLoopImage from "../../public/pr/pg-loop.jpg";
+import blabliblulImage from "../../public/pr/blabliblu.jpg";
+import plumImage from "../../public/pr/plum.jpg";
+import mamaearthImage from "../../public/pr/mamaearth.jpg";
+import epiiImage from "../../public/pr/epii.jpg";
+import wishcareNewImage from "../../public/pr/wishcare.jpg";
+import lotusImage from "../../public/pr/lotus-herbals.jpg";
+import boroplusImage from "../../public/pr/boroplus.jpg";
+import myfitnessImage from "../../public/pr/myfitness.jpg";
+import denverImage from "../../public/pr/denver.jpg";
+import hyphenImage from "../../public/pr/hyphen.jpg";
 import bbluntImage from "../../public/bblunt hair package.jpeg";
 import benticaImage from "../../public/bentica mask.jpeg";
 import caredaleImage from "../../public/caredale.jpeg";
@@ -21,6 +33,78 @@ type BrandStill = {
 };
 
 const brandStills: BrandStill[] = [
+  {
+    brand: "L'Oréal Paris",
+    detail: "Collagen Lifter hair range",
+    alt: "L'Oréal Paris Collagen Lifter volumising shampoo, conditioner and thickening serum",
+    image: lorealImage,
+  },
+  {
+    brand: "P&G",
+    detail: "Loop creator collective kit",
+    alt: "P&G Loop creator collective box reading Good things come in loops",
+    image: pgLoopImage,
+  },
+  {
+    brand: "Mamaearth",
+    detail: "Moisture Matte lipstick minis",
+    alt: "Mamaearth Moisture Matte Longstay lipstick pack of three minis in a gold tin",
+    image: mamaearthImage,
+  },
+  {
+    brand: "BlaBliBlu",
+    detail: "Gourmet Peti & Lights Off perfumes",
+    alt: "BlaBliBlu Gourmet Peti perfume gift box and Lights Off fragrance set beside white tulips",
+    image: blabliblulImage,
+  },
+  {
+    brand: "epii",
+    detail: "HPT6 Ultra drop & cream · international PR",
+    alt: "epii HPT6 Ultra Drop serum and HPT6 Ultra Cream with their silver boxes",
+    image: epiiImage,
+  },
+  {
+    brand: "Plum",
+    detail: "Face wash, shampoo & conditioner",
+    alt: "Plum barrier care face wash, salicylic acid anti-dandruff shampoo and moisture balance conditioner",
+    image: plumImage,
+  },
+  {
+    brand: "Lotus Herbals",
+    detail: "WhiteGlow gel crème",
+    alt: "Lotus Herbals WhiteGlow brightening gel crème jar and box beside tulips",
+    image: lotusImage,
+  },
+  {
+    brand: "WishCare",
+    detail: "Tinted sunscreen & ceramide lip balm",
+    alt: "WishCare daily tinted fluid sunscreen SPF 50 and ceramide lip balm with their boxes",
+    image: wishcareNewImage,
+  },
+  {
+    brand: "Boroplus",
+    detail: "Doodh Kesar lotion & lip balm",
+    alt: "Boroplus Doodh Kesar body lotion and moisturising lip balm beside a white vase of tulips",
+    image: boroplusImage,
+  },
+  {
+    brand: "MyFitness",
+    detail: "Pro.Fitness high-protein choco oats",
+    alt: "Two packs of Pro.Fitness high protein choco oats from the makers of MyFitness",
+    image: myfitnessImage,
+  },
+  {
+    brand: "Denver",
+    detail: "Men's face wash & body wash",
+    alt: "Denver Men deep white and oil clear face washes with Recharge body wash",
+    image: denverImage,
+  },
+  {
+    brand: "Hyphen",
+    detail: "Ceramide toner & pillow cream",
+    alt: "Hyphen hydrating ceramide toner-essence and ceramide rich pillow cream with their boxes",
+    image: hyphenImage,
+  },
   {
     brand: "BBLUNT",
     detail: "Hair care package",
@@ -174,10 +258,10 @@ export default function BrandGallery() {
         {brandStills.map((still, index) => (
           <button
             type="button"
-            key={still.brand}
+            key={still.image.src}
             onClick={() => openStill(index)}
             aria-label={`View ${still.brand} collaboration image`}
-            className="group w-[72vw] max-w-[17rem] shrink-0 snap-center text-left sm:w-[42vw] lg:w-[23vw] xl:w-[14.5rem]"
+            className="group w-[72vw] max-w-[17rem] shrink-0 self-start snap-center text-left sm:w-[42vw] lg:w-[23vw] xl:w-[14.5rem]"
           >
             <figure>
               <div className="relative aspect-[4/5] overflow-hidden bg-surface-sunken">

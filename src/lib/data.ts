@@ -105,7 +105,7 @@ export const about = {
     "Great content isn't louder. It's truer. I blend market research, consumer insight and cinematic storytelling so every post earns its place on the feed — and every campaign earns its budget.",
   stats: [
     { value: "60+", label: "Brands collaborated with" },
-    { value: "150K+", label: "Views in the best month" },
+    { value: "250K+", label: "Views in the best month" },
     { value: "800+", label: "Qualified leads generated" },
     { value: "Gold", label: "State-level medallist" },
   ],
@@ -260,9 +260,10 @@ export const youtubeShorts = [
 ];
 
 /**
- * Instagram reels to embed. Add the reel link plus a short caption;
- * `tag` is an optional badge (e.g. brand collabs). Instagram blocks
- * anonymous fetching, so keep these in sync by hand.
+ * Instagram reels, shown as 9:16 cover cards that open the reel.
+ * Add the reel link, a short caption and its cover frame at
+ * public/reels/<code>.jpg (the code is the part after /reel/).
+ * `tag` is an optional brand badge.
  */
 export const instagramReels: {
   url: string;
@@ -270,6 +271,29 @@ export const instagramReels: {
   date: string;
   tag?: string;
 }[] = [
+  {
+    url: "https://www.instagram.com/reel/DgM--8Ei8a6/",
+    caption: "Serving looks, taste & protein",
+    date: "Nov 26, 2026",
+    tag: "Brand collab · MyFitness",
+  },
+  {
+    url: "https://www.instagram.com/reel/Df2I8sxCqvW/",
+    caption: "Smooth, soft hair with the Collagen Lifter range",
+    date: "Nov 17, 2026",
+    tag: "Brand collab · L'Oréal Paris",
+  },
+  {
+    url: "https://www.instagram.com/reel/DfzMZHtCph4/",
+    caption: "Cutest packaging ever",
+    date: "Nov 16, 2026",
+    tag: "Brand collab · BlaBliBlu",
+  },
+  {
+    url: "https://www.instagram.com/reel/De1HelBC2lJ/",
+    caption: "Stop shaving — PR haul",
+    date: "Oct 23, 2026",
+  },
   {
     url: "https://www.instagram.com/reel/DbTaIWdiom-/",
     caption: "Brand collaboration with BBLUNT",
@@ -330,12 +354,17 @@ export const brands: { name: string; note: string; href?: string; times?: number
   { name: "Aqualogica", note: "Three collaborations", times: 3 },
   { name: "HK Vitals", note: "Two collaborations", times: 2 },
   { name: "Nykaa", note: "Brand collaboration" },
-  { name: "L'Oréal", note: "Brand collaboration" },
-  { name: "Mamaearth", note: "Brand collaboration" },
-  { name: "P&G", note: "Brand collaboration" },
+  { name: "L'Oréal", note: "Collagen Lifter · reel", href: "https://www.instagram.com/reel/Df2I8sxCqvW/" },
+  { name: "Mamaearth", note: "Lipstick minis" },
+  { name: "P&G", note: "Loop creator collective" },
   { name: "Engage", note: "Brand collaboration" },
-  { name: "MyFitness", note: "Brand collaboration" },
-  { name: "Epiiglobal", note: "International PR" },
+  { name: "MyFitness", note: "Pro.Fitness oats · reel", href: "https://www.instagram.com/reel/DgM--8Ei8a6/" },
+  { name: "Plum", note: "Skin & hair care" },
+  { name: "Lotus Herbals", note: "WhiteGlow gel crème" },
+  { name: "Boroplus", note: "Body lotion & lip balm" },
+  { name: "Denver", note: "Men's grooming" },
+  { name: "Hyphen", note: "Ceramide skincare" },
+  { name: "Epiiglobal", note: "International PR · epii skincare" },
   { name: "BBLUNT", note: "Hair care · Instagram reel", href: "https://www.instagram.com/reel/DbTaIWdiom-/" },
   { name: "The Derma Co", note: "Body care & sunscreen · reel", href: "https://www.instagram.com/reel/DbWAB0ti2S0/" },
   { name: "Pilgrim", note: "Hair growth serum · reel", href: "https://www.instagram.com/reel/DbSL3uSCvMY/" },
@@ -347,7 +376,7 @@ export const brands: { name: string; note: string; href?: string; times?: number
   { name: "Rosaa", note: "Rose Water — set of 2", href: "https://www.instagram.com/rosaa.in" },
   { name: "oBuddy", note: "Brand partnership", href: "https://www.instagram.com/obuddy.in" },
   { name: "Dr. Sheth's", note: "Skin care serum" },
-  { name: "WishCare", note: "Hair growth concentrate" },
+  { name: "WishCare", note: "Hair care, sunscreen & lip balm" },
   { name: "Joy", note: "Face care collection" },
   { name: "DeoDap", note: "Lifestyle collection" },
 ];
@@ -365,4 +394,7 @@ export const viewsTrend = [
   { label: "Jun '26", views: 94000 },
   { label: "Jul '26", views: 78000 },
   { label: "Aug '26", views: 152000 },
+  { label: "Sep '26", views: 139000 },
+  { label: "Oct '26", views: 186000 },
+  { label: "Nov '26", views: 253000 },
 ];

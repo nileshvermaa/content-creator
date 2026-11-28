@@ -11,8 +11,8 @@ const PAD_RIGHT = 28;
 const PAD_TOP = 38;
 const PAD_BOTTOM = 48;
 const CHART_BOTTOM = H - PAD_BOTTOM;
-const MAX_VIEWS = 160000;
-const Y_TICKS = [0, 50000, 100000, 150000];
+const MAX_VIEWS = 270000;
+const Y_TICKS = [0, 100000, 200000];
 
 function format(n: number) {
   return n >= 1000 ? (n / 1000).toFixed(0) + "K" : String(n);
@@ -88,7 +88,7 @@ export default function ViewsChart() {
           <h4 className="mt-2 font-serif text-[24px] font-semibold leading-[1.2] md:text-[32px]">
             Real growth has <em className="font-normal text-ink-brand">plot twists.</em>
           </h4>
-          <p className="mt-2 text-[14px] text-ink-muted">Monthly views across reels &amp; shorts &middot; Jan&ndash;Aug 2026</p>
+          <p className="mt-2 text-[14px] text-ink-muted">Monthly views across reels &amp; shorts &middot; Jan&ndash;Nov 2026</p>
         </div>
         <div className="text-right">
           <p className="db-eyebrow">
@@ -105,7 +105,7 @@ export default function ViewsChart() {
           viewBox={"0 0 " + W + " " + H}
           className="w-full touch-pan-y"
           role="img"
-          aria-label="Interactive monthly views chart showing periods of growth and dips, reaching 152 thousand views in August 2026"
+          aria-label="Interactive monthly views chart showing periods of growth and dips, reaching 253 thousand views in November 2026"
           onPointerMove={handlePointerMove}
         >
           <defs>
@@ -182,6 +182,7 @@ export default function ViewsChart() {
                 <motion.circle
                   cx={point.x}
                   cy={point.y}
+                  r={isActive ? 7 : 4}
                   animate={{ r: isActive ? 7 : 4, fill: isActive ? "#6F0222" : "#FAF7ED" }}
                   transition={{ duration: reducedMotion ? 0 : 0.16 }}
                   stroke="#1C0905"

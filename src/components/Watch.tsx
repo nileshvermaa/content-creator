@@ -5,7 +5,6 @@ import Image from "next/image";
 import Reveal from "./Reveal";
 import SocialIcon from "./SocialIcons";
 import ViewsChart from "./ViewsChart";
-import InstagramEmbed from "./InstagramEmbed";
 import { Icon, SectionHead } from "./ds";
 import { socials, youtubeShorts, instagramReels } from "@/lib/data";
 
@@ -101,30 +100,54 @@ function ShortCard({ short, delay }: { short: (typeof youtubeShorts)[number]; de
   );
 }
 
-/** Instagram reel — official embed.js card with caption metadata below. */
+/** Instagram reel — 9:16 cover frame (public/reels/<code>.jpg) that opens the reel on Instagram. */
 function ReelCard({ reel, delay }: { reel: (typeof instagramReels)[number]; delay: number }) {
+  const code = reel.url.match(/\/reel\/([^/?]+)/)?.[1];
+  const brand = reel.tag?.replace(/^Brand collab\s*[-·]\s*/i, "");
+
   return (
-    <Reveal
-      delay={delay}
-      className="h-full w-[82vw] max-w-sm shrink-0 snap-start sm:w-[46vw] lg:w-auto lg:max-w-none"
-    >
-      <figure className="flex h-full flex-col overflow-hidden rounded-[12px] border border-line bg-surface-raised text-ink">
-        {reel.tag && (
-          <figcaption className="flex items-center gap-2 bg-brand px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-on-brand">
-            <SocialIcon name="Instagram" className="size-3.5" />
-            {reel.tag.replace(/^Brand collab\s*[-·]\s*/i, "Collab · ")}
-          </figcaption>
+    <Reveal delay={delay} className="w-[62vw] max-w-[16rem] shrink-0 snap-start sm:w-[38vw] lg:w-auto lg:max-w-none">
+      <a
+        href={reel.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Watch on Instagram: ${reel.caption}${brand ? ` (collab with ${brand})` : ""}`}
+        className="group relative block aspect-[9/16] overflow-hidden bg-oat-950"
+      >
+        <Image
+          src={`/reels/${code}.jpg`}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 270px, (min-width: 640px) 38vw, 62vw"
+          className="object-cover"
+        />
+        {/* scrims behind overlaid type (opacity-scrim) */}
+        <span className="absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-oat-950/[0.55] to-transparent" />
+        <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-oat-950/[0.55] to-transparent" />
+
+        <span className="absolute left-3 top-3 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-ink-inverse">
+          <SocialIcon name="Instagram" className="size-3.5" />
+          Reel
+        </span>
+        {brand && (
+          <span className="db-tag db-tag--wine absolute right-3 top-3 !h-6 max-w-[60%] !text-[10px]">
+            <span className="truncate">{brand}</span>
+          </span>
         )}
-        <div className="flex flex-1 items-center justify-center p-2">
-          <InstagramEmbed url={reel.url} label={reel.caption} />
-        </div>
-        <figcaption className="border-t border-line px-4 py-3">
-          <p className="truncate font-serif text-[16px] font-semibold">{reel.caption}</p>
-          <p className="mt-0.5 text-[12px] font-medium tracking-[0.02em] text-ink-muted">
-            {reel.date} · Instagram reel
-          </p>
-        </figcaption>
-      </figure>
+
+        <span className="absolute left-1/2 top-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-ink transition-colors duration-150 group-hover:bg-brand group-hover:text-on-brand">
+          <svg viewBox="0 0 24 24" fill="currentColor" className="size-5 translate-x-0.5" aria-hidden>
+            <path d="M8 5.14v13.72L19 12 8 5.14Z" />
+          </svg>
+        </span>
+
+        <span className="absolute inset-x-0 bottom-0 p-4 text-ink-inverse">
+          <span className="line-clamp-2 block text-[15px] font-bold leading-snug">{reel.caption}</span>
+          <span className="mt-1 block text-[12px] font-medium tracking-[0.02em] opacity-90">
+            {reel.date}
+          </span>
+        </span>
+      </a>
     </Reveal>
   );
 }
@@ -187,21 +210,12 @@ export default function Watch() {
           linkLabel="All reels"
         />
         <div
-          className="-mx-6 mt-6 flex snap-x snap-mandatory items-stretch gap-3 overflow-x-auto px-6 pb-4 sm:-mx-10 sm:px-10 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-3 lg:overflow-visible lg:px-0 lg:pb-0"
+          className="-mx-6 mt-6 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-4 sm:-mx-10 sm:scroll-px-10 sm:px-10 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0 lg:pb-0"
           aria-label="Instagram reels and brand collaborations"
         >
           {instagramReels.map((reel, i) => (
-            <ReelCard key={reel.url} reel={reel} delay={0.06 * Math.min(i, 5)} />
+            <ReelCard key={reel.url} reel={reel} delay={0.05 * (i % 4)} />
           ))}
-          <div className="h-full w-[82vw] max-w-sm shrink-0 snap-start sm:w-[46vw] lg:w-auto lg:max-w-none">
-            <FollowCard
-              href={instagram.href}
-              icon="Instagram"
-              handle={instagram.handle}
-              line="Reels, UGC and everyday stories"
-              delay={0.36}
-            />
-          </div>
         </div>
         <p className="mt-3 text-[12px] font-medium text-ink-muted lg:hidden">
           Swipe to see every collaboration
